@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+from urllib.parse import quote
 
 from PIL import Image
 
@@ -28,7 +29,7 @@ title = "Day17-ai-images"
 found = parse_xml(args.resume, title, sizes, ROAD) if args.resume else {name: [] for name in sizes}
 config = {"title": title, "classes": ROAD, "task": "genai", "images": [
     {"name": name, "group": "", "width": w, "height": h, "boxes": found[name],
-     "src": (ROOT / "ai_images" / name).as_uri()}
+     "src": "../ai_images/" + quote(name)}
     for name, (w, h) in sizes.items()
 ]}
 config["draft"] = hashlib.sha256(json.dumps(config).encode()).hexdigest()
